@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[오름] 상담 관리</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .top .in, .wrap { max-width: 1320px; }
+  .admin-actions { display: flex; gap: 8px; margin-left: auto; flex-shrink: 0; }
+  .top .admin-actions button { margin-left: 0; }
+  .notify-mode { display: flex; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; padding: 0 0 15px; margin-bottom: 20px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .notify-mode strong { font-weight: 700; }
+  .notify-mode span { color: var(--mut); }
+  .slot-list { display: grid; gap: 6px; }
+  .slot { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; background: #fff; flex-wrap: wrap; }
+  .slot .tm { font-weight: 800; width: 52px; }
+  .slot.open .who { color: var(--mut); }
+  .slot.closed { background: #f1f4f8; color: var(--mut); }
+  .slot.bk { border-color: #cbd9e9; background: #f5f8fc; border-left: 3px solid var(--accent); }
+  .slot.warn { border-color: #EBC5BF; background: #FFF8F7; }
+  .day-h { display: flex; align-items: center; gap: 8px; margin: 16px 0 8px; }
+  .day-h h3 { margin: 0; font-size: 16px; }
+  .consult { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 22px; }
+  .consult .card { margin: 0 0 20px; }
+  .kv { display: grid; grid-template-columns: 92px 1fr; gap: 4px 10px; font-size: 14px; }
+  .kv .k { color: var(--mut); }
+  .qa { font-size: 13.5px; border-bottom: 1px dashed var(--line); padding: 6px 0; }
+  .qa .q { color: var(--mut); font-size: 12.5px; }
+  .stat { display: flex; gap: 0; flex-wrap: wrap; margin-bottom: 22px; border: 1px solid #cdd8e5; background: #f6f8fb; border-radius: 5px; border-left: 3px solid var(--accent); }
+  .stat div { background: transparent; border-right: 1px solid var(--line); padding: 15px 22px; flex: 1; min-width: 130px; }
+  .stat div:last-child { border-right: 0; }
+  .stat b { display: block; font-size: 26px; color: var(--g9); font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.3; }
+  .stat span { display: block; margin-top: 5px; font-size: 11px; color: var(--mut); word-break: keep-all; }
+  pre.msg { white-space: pre-wrap; background: #f3f6fa; border: 1px solid var(--line); border-radius: 4px; padding: 14px; font-size: 13.5px; font-family: inherit; margin: 8px 0; }
+  @media (max-width: 860px) { .consult { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .stat div { min-width: 100px; padding: 12px 14px; } .stat b { font-size: 23px; } }
+</style>
+</head>
+<body>
+<div id="demoBar" class="demo-bar hidden">체험 모드 · 관리자 PIN은 <b>0000</b> · 이 기기에만 저장되고 문자는 실제로 나가지 않아요. <button id="demoReset">처음 상태로</button></div>
+<header class="top"><div class="in">
+  <div><div class="brand">[오름] 국어 / 상담 관리</div><div class="top-title">상담 기록과 다음 방향</div><div class="sub" id="nowLbl"></div></div>
+  <div class="admin-actions"><button id="reloadBtn" class="hidden">새로고침</button><button id="adminLogout" class="hidden">나가기</button></div>
+</div></header>
+
+<main class="wrap">
+  <section id="gate" class="card" style="max-width:360px;margin:40px auto">
+    <h2>관리자 PIN</h2>
+    <input type="password" id="pinIn" inputmode="numeric" placeholder="PIN">
+    <div style="height:10px"></div>
+    <button class="btn pri block" id="pinBtn">들어가기</button>
+  </section>
+
+  <section id="app" class="hidden">
+    <div id="notifyModeNotice" class="notify-mode" role="status" aria-live="polite"></div>
+    <div class="stat" id="stats"></div>
+    <div class="tabs" id="tabs">
+      <button data-tab="sched" class="on">상담 일정</button>
+      <button data-tab="open">시간 열기</button>
+      <button data-tab="period">학교별 기간</button>
+      <button data-tab="students">학생</button>
+      <button data-tab="stats">시험 평균</button>
+      <button data-tab="consult" id="tabConsult" class="hidden">상담 화면</button>
+      <button data-tab="logs">발송 기록</button>
+      <button data-tab="settings">설정</button>
+    </div>
+    <div id="tab-sched"></div>
+    <div id="tab-open" class="hidden"></div>
+    <div id="tab-period" class="hidden"></div>
+    <div id="tab-students" class="hidden"></div>
+    <div id="tab-stats" class="hidden"></div>
+    <div id="tab-consult" class="hidden"></div>
+    <div id="tab-logs" class="hidden"></div>
+    <div id="tab-settings" class="hidden"></div>
+  </section>
+</main>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/reportmodel.js"></script>
+<script src="js/consultdraft.js"></script>
+<script src="js/parentreport.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

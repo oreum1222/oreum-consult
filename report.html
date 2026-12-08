@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[오름] 상담 결과 보고서</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: var(--navy, #1e2940); }
+  .paper { max-width: 900px; margin: 24px auto 48px; background: #f7f9fc; border: 1px solid rgba(255,255,255,.28); border-radius: 5px; box-shadow: 0 20px 60px rgba(10,20,38,.18); overflow: hidden; }
+  .rh { position: relative; background: linear-gradient(155deg, var(--navy-soft, #314461), var(--navy, #1e2940)); color: #fff; padding: 42px 44px 30px; }
+  .rh .a { color: #b7cce3; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+  .rh h1 { font-family: var(--display, 'Batang', serif); font-size: clamp(28px, 4.6vw, 42px); font-weight: 500; line-height: 1.45; margin: 20px 0 24px; letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .rh h1::after { content: ''; display: block; width: 44px; height: 2px; background: #b4cce7; margin-top: 22px; }
+  .rh .who { display: flex; gap: 8px 22px; flex-wrap: wrap; font-size: 13px; color: #c8d4e4; border-top: 1px solid rgba(199,216,236,.22); padding-top: 17px; }
+  .rh .who b { font-weight: 600; color: #fff; margin-left: 3px; }
+  .rb { padding: 3px 44px 42px; }
+  .sec { margin-top: 36px; }
+  .sec h2 { font-family: var(--display, 'Batang', serif); font-size: 22px; font-weight: 600; color: var(--navy, #1e2940); border-bottom: 1px solid #cbd6e3; padding-bottom: 13px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; letter-spacing: -.025em; }
+  .sec h2 small { font-family: 'Pretendard', 'Malgun Gothic', sans-serif; font-size: 11px; color: var(--mut); font-weight: 400; letter-spacing: 0; }
+  .txt { font-size: 15px; line-height: 1.95; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .sec .tbl-wrap { margin-top: 18px; }
+  .sec table.t th { background: #e8eef5; color: #53627a; }
+  .sec table.t td, .sec table.t th { border-bottom-color: #d8e0ea; padding: 12px 10px; font-variant-numeric: tabular-nums; }
+  .rec { color: #344c6b; border-top: 1px solid #d5deea; border-bottom: 1px solid #d5deea; padding: 16px 0; font-size: 14px; line-height: 1.8; margin-top: 22px; }
+  .rec b { color: var(--navy, #1e2940); font-weight: 700; }
+  .sign { text-align: right; margin-top: 34px; padding-top: 22px; border-top: 1px solid #cbd6e3; font-size: 12px; line-height: 1.9; color: var(--mut); }
+  .sign b { font-family: var(--display, 'Batang', serif); font-weight: 600; color: var(--navy, #1e2940); font-size: 22px; }
+  .closing { font-size: 12px; color: #66758a; margin-top: 30px; line-height: 1.9; }
+  .tools { max-width: 900px; margin: 0 auto; padding: 10px 0 0; text-align: right; }
+  .tools .btn { background: transparent; border-color: #637691; color: #d9e4f1; border-radius: 3px; font-size: 12px; padding: 8px 14px; }
+  .tools .btn:hover { border-color: #afc5e1; background: rgba(255,255,255,.06); }
+  .report-meta { font-size: 11px; font-weight: 600; color: #6a778a; margin: 0 0 10px; letter-spacing: .02em; }
+  .recommendation-lead { padding: 8px 0 26px; }
+  .recommendation-lead h3 { font-size: 23px; font-weight: 600; line-height: 1.55; letter-spacing: -.04em; margin: 0 0 13px; word-break: keep-all; }
+  .admission-reason { white-space: pre-wrap; font-size: 14px; line-height: 1.9; color: #46556a; margin: 14px 0 0; overflow-wrap: anywhere; }
+  .selected-types { display: flex; flex-wrap: wrap; gap: 7px; }
+  .admission-flag, .info-chip { display: inline-flex; align-items: center; border: 1px solid #cdd6e3; border-radius: 999px; padding: 7px 14px; font-size: 13px; line-height: 1.5; background: transparent; max-width: 100%; overflow-wrap: anywhere; }
+  .admission-flag { color: var(--navy); font-size: 12px; padding: 5px 12px; border-color: #b4c3d7; }
+  .admission-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; border-bottom: 1px solid #c6d1df; }
+  .admission-tabs button { background: transparent; border: 0; border-bottom: 2px solid transparent; padding: 13px 6px 15px; text-align: center; color: #647187; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .admission-tabs button[aria-selected=true] { color: var(--navy); border-bottom-color: var(--navy); }
+  .type-recommended { display: block; font-size: 9px; font-weight: 500; margin-top: 5px; color: #496c96; }
+  .admission-panel { padding: 22px 0 25px; border-bottom: 1px solid #d5deea; outline-offset: 4px; }
+  .admission-panel h4 { font-size: 17px; font-weight: 650; margin: 0 0 11px; letter-spacing: -.025em; }
+  .admission-panel p { font-size: 14px; line-height: 1.95; color: #46556a; margin: 0; overflow-wrap: anywhere; }
+  .admission-panel .type-next { margin-top: 19px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; }
+  .type-next span { font-size: 11px; color: #69768a; padding-top: 4px; }
+  .goals-section { margin-top: 32px; }
+  .goals-section > h3, .university-review-title { font-size: 16px; font-weight: 650; letter-spacing: -.025em; margin: 0 0 17px; }
+  .goal-switch { display: flex; flex-wrap: wrap; gap: 8px; }
+  .goal-switch button { display: inline-flex; align-items: center; gap: 10px; border: 1px solid #d0d9e5; border-radius: 999px; background: transparent; color: #5d6d83; padding: 9px 15px; font-size: 12px; cursor: pointer; }
+  .goal-switch button[aria-selected=true] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .goal-switch .goal-count { font-variant-numeric: tabular-nums; opacity: .7; font-size: 10px; }
+  .goal-panel { padding: 21px 0 25px; border-bottom: 1px solid #d5deea; outline-offset: 4px; }
+  .goal-panel h4 { display: none; font-size: 13px; margin: 0 0 12px; }
+  .info-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .goal-empty { color: #7a8595; font-size: 13px; margin: 0; }
+  .university-review { margin: 20px 0 0; }
+  .university-review > div { display: grid; grid-template-columns: 65px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid #e1e6ee; }
+  .university-review dt { padding-top: 7px; color: #68758a; font-size: 12px; }
+  .university-review dd { margin: 0; }
+  .report-tabs button:focus-visible { outline: 2px solid #598cc7; outline-offset: 3px; }
+  .score-once { padding: 15px 0 17px; border-bottom: 1px solid #d9e1eb; }
+  .score-once-current { display: flex; flex-wrap: wrap; gap: 7px 14px; align-items: baseline; }
+  .score-once-subject { font-size: 13px; font-weight: 600; }
+  .score-once-value { font-size: 23px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+  .score-once-label { font-size: 11px; color: #708096; }
+  .score-once-note { margin: 9px 0 0; font-size: 12px; color: #748196; line-height: 1.75; }
+  @media (max-width: 940px) { .tools { padding-left: 18px; padding-right: 18px; } .paper { margin-left: 18px; margin-right: 18px; } }
+  @media (max-width: 560px) {
+    .paper { margin: 14px 12px 28px; border-radius: 4px; }
+    .rh { padding: 30px 24px 24px; }
+    .rh::before { top: 30px; bottom: 24px; width: 3px; }
+    .rh h1 { font-size: 29px; margin: 18px 0 22px; }
+    .rh .who { gap: 7px 16px; font-size: 12px; }
+    .rb { padding: 0 24px 30px; }
+    .sec { margin-top: 28px; }
+    .sec h2 { font-size: 20px; margin-bottom: 15px; }
+    .txt { font-size: 14px; line-height: 1.95; }
+    .sec table.t td, .sec table.t th { padding: 10px 8px; }
+    .rec { font-size: 13px; padding: 13px 15px; }
+    .sign { margin-top: 28px; }
+    .recommendation-lead h3 { font-size: 21px; }
+    .admission-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+    .admission-tabs button { padding: 12px 5px; font-size: 13px; }
+    .admission-panel .type-next { grid-template-columns: 1fr; gap: 4px; }
+    .admission-panel p, .admission-reason { font-size: 13px; }
+    .goal-switch { gap: 6px; }
+    .goal-switch button { gap: 7px; padding: 8px 11px; font-size: 11px; }
+    .info-chip { font-size: 12px; padding: 6px 12px; }
+  }
+  @media print {
+    body { background: #fff; } .tools, .demo-bar { display: none; } .paper { box-shadow: none; margin: 0; max-width: none; border: 0; border-radius: 0; overflow: visible; }
+    .rh { padding: 28px 30px 24px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .rh h1 { font-size: 30px; margin-top: 14px; } .rh::before { top: 28px; bottom: 24px; }
+    .rb { padding: 0 30px 28px; } .sec { margin-top: 26px; break-inside: avoid; }
+    .sec h2 { font-size: 19px; } .txt { font-size: 12px; line-height: 1.8; }
+    .sec h2, .goals-section > h3 { break-after: avoid; page-break-after: avoid; }
+    .recommendation-lead { break-inside: avoid; }
+    .rec, .sec table.t th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .report-tabs { display: none; }
+    .admission-panel[hidden], .goal-panel[hidden] { display: block !important; }
+    .admission-panel, .goal-panel { break-inside: avoid; padding: 15px 0; }
+    .admission-panel h4, .goal-panel h4 { display: block; }
+    .sec:has(.admission-section) { break-inside: auto; }
+    .admission-panel p, .admission-reason { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="tools" style="padding-top:14px"><button class="btn sm" onclick="print()">인쇄 · PDF 저장</button></div>
+<div id="root"><div class="paper"><div class="empty" style="padding:60px">보고서를 불러오는 중…</div></div></div>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/parentreport.js"></script>
+<script>
+(function () {
+  var esc = UI.esc, t = new URLSearchParams(window.__QS || location.search).get('t') || '';
+  function chips(items, emptyText) {
+    return items.length ? '<div class="info-chips">' + items.map(function (v) { return '<span class="info-chip">' + esc(v) + '</span>'; }).join('') + '</div>' : '<p class="goal-empty">' + esc(emptyText || '아직 입력하지 않았습니다.') + '</p>';
+  }
+  function tokens(value) { return String(value || '').split(/[,，\n/]+/).map(function (v) { return v.trim(); }).filter(Boolean); }
+  function admissions(record) {
+    var a = ParentReport.admissions(record), active = a.selectedIds[0] || a.types[0].id;
+    return '<section id="admissions" class="admission-section"><div class="recommendation-lead"><p class="report-meta">이번 상담의 제안</p><h3>' + esc(a.direction) + '</h3>' +
+      (a.selectedIds.length ? '<div class="selected-types">' + a.types.filter(function (v) { return v.selected; }).map(function (v) { return '<span class="admission-flag">' + esc(v.label) + '</span>'; }).join('') + '</div>' : '') +
+      '<p class="admission-reason">' + esc(a.reason || (a.hasSelection ? '전형을 제안하는 구체적인 이유는 추가 확인이 필요합니다.' : '전체 성적과 준비 상황을 확인한 뒤 전형 방향을 정합니다. 아래에서 전형별 평가 방식을 볼 수 있습니다.')) + '</p></div>' +
+      '<div class="admission-tabs report-tabs" role="tablist" aria-label="전형별 설명">' + a.types.map(function (v) {
+        return '<button type="button" role="tab" id="admission-tab-' + v.id + '" data-admission-tab="' + v.id + '" aria-controls="admission-panel-' + v.id + '" aria-selected="' + (v.id === active ? 'true' : 'false') + '" tabindex="' + (v.id === active ? '0' : '-1') + '">' + esc(v.label) + (v.selected ? '<span class="type-recommended">검토 제안</span>' : '') + '</button>';
+      }).join('') + '</div>' + a.types.map(function (v) {
+        return '<div class="admission-panel" role="tabpanel" id="admission-panel-' + v.id + '" data-admission-panel="' + v.id + '" aria-labelledby="admission-tab-' + v.id + '" tabindex="0"' + (v.id === active ? '' : ' hidden') + '><h4>' + esc(v.label) + '</h4><p>' + esc(v.description) + '</p><div class="type-next"><span>함께 확인할 내용</span><p>' + esc(v.review) + '</p></div></div>';
+      }).join('') + '</section>';
+  }
+  function goals(student, record) {
+    var list = ParentReport.goals(student), active = (list.filter(function (v) { return v.items.length; })[0] || list[0]).id;
+    var candidate = [['상향', record.univReach], ['적정', record.univFit], ['안정', record.univSafe]].filter(function (v) { return String(v[1] || '').trim(); });
+    return '<section class="goals-section"><h3>지원 희망</h3><div class="goal-switch report-tabs" role="tablist" aria-label="지원 희망 구분">' + list.map(function (v) {
+      return '<button type="button" role="tab" id="goal-tab-' + v.id + '" data-goal-tab="' + v.id + '" aria-controls="goal-panel-' + v.id + '" aria-selected="' + (v.id === active ? 'true' : 'false') + '" tabindex="' + (v.id === active ? '0' : '-1') + '">' + esc(v.label) + '<span class="goal-count">' + v.items.length + '</span></button>';
+    }).join('') + '</div>' + list.map(function (v) {
+      return '<div class="goal-panel" role="tabpanel" id="goal-panel-' + v.id + '" data-goal-panel="' + v.id + '" aria-labelledby="goal-tab-' + v.id + '" tabindex="0"' + (v.id === active ? '' : ' hidden') + '><h4>' + esc(v.label) + '</h4>' + chips(v.items, v.emptyText) + '</div>';
+    }).join('') + (candidate.length ? '<dl class="university-review">' + candidate.map(function (v) { return '<div><dt>' + v[0] + '</dt><dd>' + chips(tokens(v[1])) + '</dd></div>'; }).join('') + '</dl>' : '') + '</section>';
+  }
+  function bindTabs(kind) {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-' + kind + '-tab]'));
+    function activate(button, focus) {
+      buttons.forEach(function (b) { var on = b === button; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+      document.querySelectorAll('[data-' + kind + '-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-' + kind + '-panel') !== button.getAttribute('data-' + kind + '-tab'); });
+      if (focus) button.focus();
+    }
+    buttons.forEach(function (b, i) {
+      b.onclick = function () { activate(b, false); };
+      b.onkeydown = function (e) {
+        var target = e.key === 'Home' ? 0 : (e.key === 'End' ? buttons.length - 1 : (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i + 1) % buttons.length : (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i + buttons.length - 1) % buttons.length : -1)));
+        if (target < 0) return; e.preventDefault(); activate(buttons[target], true);
+      };
+    });
+  }
+  API.call('report', { t: t }).then(function (r) {
+    var s = r.student, rec = r.record, sc = r.scores || [];
+    var nx = UI.groupExams(sc, '내신'), mo = UI.groupExams(sc, '모의');
+    var latest = function (list) {
+      if (!list.length) return '';
+      var e = list[list.length - 1];
+      return '<div class="tbl-wrap"><table class="t"><tr><th>' + e.kind + ' ' + esc(e.label) + '</th>' + e.rows.map(function (x) { return '<th class="c">' + esc(x.subject) + '</th>'; }).join('') + '</tr>' +
+        '<tr><td class="small mut">원점수</td>' + e.rows.map(function (x) { return '<td class="c">' + esc(x.raw || '-') + '</td>'; }).join('') + '</tr>' +
+        '<tr><td class="small mut">등급</td>' + e.rows.map(function (x) { return '<td class="c"><b>' + esc(x.rank || '-') + '</b></td>'; }).join('') + '</tr></table></div>';
+    };
+    var sec = function (n, title, body, sub) { return body ? '<div class="sec"><h2>' + n + '. ' + title + (sub ? ' <small>' + sub + '</small>' : '') + '</h2>' + body + '</div>' : ''; };
+    var txt = function (v) { return v ? '<div class="txt">' + esc(v) + '</div>' : ''; };
+    var charts = (nx.length ? '<h3 style="font-size:14px;margin:6px 0">내신 등급 (학기별)</h3><div id="tb1"></div><h3 style="font-size:14px;margin:12px 0 6px">내신 원점수 (시험별)</h3><div id="tb3"></div>' +
+      '<p class="small mut" style="margin:10px 0 0">내신 등급은 입력된 학기말 성적을 기준으로 표시합니다.</p>' : '') +
+      (mo.length ? '<h3 style="font-size:14px;margin:12px 0 6px">모의고사 등급</h3><div id="tb2"></div>' : '');
+    var n = 0, next = function () { return ++n; };
+    var html = '<div class="paper"><div class="rh"><div class="a">' + esc(r.academyName) + ' · 학부모 상담 보고서</div>' +
+      '<h1>' + esc(rec.title || '상담 결과 보고서') + '</h1>' +
+      '<div class="who"><span>학생 <b>' + esc(s.name) + '</b></span><span>' + esc(s.school) + ' ' + esc(s.grade) + '학년</span><span>담당 <b>' + esc(r.teacher) + '</b></span><span>작성 ' + esc((rec.updatedAt || '').slice(0, 10)) + '</span></div></div><div class="rb">';
+    var b1 = txt(rec.position) + latest(nx.length ? nx : mo);
+    if (b1) html += sec(next(), '현재 위치', b1);
+    var b2 = charts + txt(rec.trend);
+    if (b2) html += sec(next(), '성적 기록과 변화', b2);
+    html += sec(next(), '전형 제안과 지원 희망', admissions(rec) + goals(s, rec));
+    if (rec.direction) html += sec(next(), '앞으로의 공부 방향', txt(rec.direction));
+    var b5 = txt(rec.opinion) + (rec.recommend ? '<div class="rec"><b>방학 수업 추천</b> · ' + esc(rec.recommend) + '</div>' : '');
+    if (b5) html += sec(next(), '선생님 종합 의견', b5);
+    html += (r.closing ? '<div class="closing">' + esc(r.closing) + '</div>' : '') +
+      '<div class="sign">' + esc(r.academyName) + '<br><b>' + esc(r.teacher) + '</b></div></div></div>';
+    document.getElementById('root').innerHTML = html;
+    document.title = s.name + ' · ' + (rec.title || '상담 결과 보고서');
+    bindTabs('admission'); bindTabs('goal');
+    if (nx.length) { UI.trendBlock('tb1', sc, '내신', { mode: 'rank', animate: false, requireHistory: true, emptyText: '학기말 등급을 아직 입력하지 않았습니다.' }); UI.trendBlock('tb3', sc, '내신', { mode: 'raw', animate: false, requireHistory: true, emptyText: '시험 원점수를 아직 입력하지 않았습니다.' }); }
+    if (mo.length) UI.trendBlock('tb2', sc, '모의', { animate: false, requireHistory: true, emptyText: '모의고사 성적을 아직 입력하지 않았습니다.' });
+  }).catch(function (e) {
+    document.getElementById('root').innerHTML = '<div class="paper"><div class="empty" style="padding:60px">' + esc(e.message) + '</div></div>';
+  });
+})();
+</script>
+</body>
+</html>

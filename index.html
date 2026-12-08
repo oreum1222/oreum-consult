@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[오름] 내신 상담 예약</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="student-page entry-open">
+<div id="demoBar" class="demo-bar hidden">체험 모드입니다. 입력한 내용은 이 기기에만 저장되고 문자는 실제로 나가지 않아요. <button id="demoReset">처음 상태로</button></div>
+<header class="top"><div class="in">
+  <div><div class="brand" id="brand">[오름] 국어</div><div class="top-title">성적을 읽고,<br>공부의 방향을 정합니다.</div><div class="sub" id="subTitle">내신 상담 예약</div></div>
+  <button id="logoutBtn" class="hidden">나가기</button>
+</div></header>
+
+<main class="wrap">
+  <!-- 입장 -->
+  <section id="entry" class="hidden">
+    <div class="entry-shell">
+      <aside class="entry-intro" aria-labelledby="entryIntroTitle">
+        <div class="entry-eyebrow"><span class="entry-rule" aria-hidden="true"></span> 내신 상담 예약</div>
+        <h1 id="entryIntroTitle"><span>성적을 읽고,</span><span>공부의 방향을</span> <span>정합니다.</span></h1>
+        <div class="entry-guide">
+          <p class="entry-guide-title">입장 후 상담 준비</p>
+          <ol>
+            <li><span class="entry-index" aria-hidden="true">01</span><span>내신 성적 입력</span></li>
+            <li><span class="entry-index" aria-hidden="true">02</span><span>분석 설문 제출</span></li>
+            <li><span class="entry-index" aria-hidden="true">03</span><span>상담 시간 선택</span></li>
+          </ol>
+        </div>
+        <div class="entry-intro-foot" aria-hidden="true"><span>오름 국어</span><span class="entry-foot-line"></span></div>
+      </aside>
+      <div class="entry-form" aria-labelledby="entryFormTitle">
+      <div class="entry-form-head"><p class="entry-kicker">학생 입장</p><h2 id="entryFormTitle">내 정보로 시작하기</h2></div>
+      <div id="step1">
+        <p class="entry-help" id="entryHelp">처음 들어올 때는 내 번호로 온 인증번호를 넣고 비밀번호를 정해요. 다음부터는 비밀번호로 들어옵니다.</p>
+        <div class="entry-fields">
+        <div class="entry-field">
+        <label class="f" for="inSchool">학교</label>
+        <select id="inSchool"></select>
+        </div>
+        <div class="entry-field">
+        <span class="f entry-label" id="entryGradeLabel">학년</span>
+        <div class="seg" id="inGrade" role="group" aria-labelledby="entryGradeLabel"><button type="button" data-v="1" aria-pressed="false">1학년</button><button type="button" data-v="2" aria-pressed="false">2학년</button><button type="button" data-v="3" aria-pressed="false">3학년</button></div>
+        </div>
+        <div class="entry-personal">
+        <div class="entry-field">
+        <label class="f" for="inName">이름</label>
+        <input type="text" id="inName" placeholder="홍길동" autocomplete="name">
+        </div>
+        <div class="entry-field">
+        <label class="f" for="inPhone">내 전화번호</label>
+        <input type="tel" id="inPhone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel">
+        </div>
+        </div>
+        </div>
+        <button class="btn pri block entry-submit" id="nextBtn"><span>내 페이지로</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <div id="stepPw" class="hidden">
+        <div class="note ok" id="pwWho"></div>
+        <label class="f" for="inPw">비밀번호</label>
+        <input type="password" id="inPw" autocomplete="current-password">
+        <div style="height:14px"></div>
+        <button class="btn pri block" id="loginBtn">들어가기</button>
+        <div class="row" style="margin-top:10px"><button class="btn sm" id="pwBack">← 다시 입력</button><button class="btn sm right" id="forgotBtn">비밀번호를 잊었어요</button></div>
+      </div>
+      <div id="stepCode" class="hidden">
+        <div class="note ok" id="codeWho"></div>
+        <label class="f" for="inCode">문자로 받은 인증번호 6자리</label>
+        <input type="text" id="inCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+        <label class="f" for="inNewPw">새 비밀번호 <span class="mut">(4자리 이상, 친구가 모르는 것으로)</span></label>
+        <input type="password" id="inNewPw" autocomplete="new-password">
+        <label class="f" for="inNewPw2">비밀번호 한 번 더</label>
+        <input type="password" id="inNewPw2" autocomplete="new-password">
+        <div style="height:14px"></div>
+        <button class="btn pri block" id="verifyBtn">비밀번호 정하고 들어가기</button>
+        <div class="row" style="margin-top:10px"><button class="btn sm" id="codeBack">← 다시 입력</button><button class="btn sm right" id="resendBtn">인증번호 다시 받기</button></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 내 페이지 -->
+  <section id="mine" class="hidden">
+    <div id="bookedBox"></div>
+    <div class="tabs" id="tabs">
+      <button data-tab="book" class="on">상담 예약</button>
+      <button data-tab="scores">성적 기록</button>
+      <button data-tab="goals">진학 목표</button>
+      <button data-tab="reports" class="hidden" id="tabReports">상담 보고서</button>
+    </div>
+    <div id="tab-book"></div>
+    <div id="tab-scores" class="hidden"></div>
+    <div id="tab-goals" class="hidden"></div>
+    <div id="tab-reports" class="hidden"></div>
+  </section>
+</main>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>

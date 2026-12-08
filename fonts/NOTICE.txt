@@ -1,0 +1,18 @@
+Oreum Editorial
+
+Derived from Noto Serif KR (NotoSerifKR-VF.ttf), version 2.02.
+Original font copyright: © 2017-2023 Adobe (http://www.adobe.com/).
+Original font license declaration: SIL Open Font License, Version 1.1.
+The complete license is in OFL.txt and the derived font's name ID 13.
+License text source: https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/LICENSE
+
+Modifications for this application:
+- Renamed the primary family to Oreum Editorial and PostScript names to OreumEditorial.
+- Retained only characters found in the application's HTML/JavaScript and the explicit editorial title text.
+- Limited the weight axis to 400-700 and converted the font to WOFF2.
+- Retained original copyright and attribution metadata and embedded the complete OFL.
+
+This modified font is distributed under the SIL Open Font License 1.1.
+The original copyright holders do not endorse this application or this modified font.
+The source font is not modified. Rebuild with build_editorial.py when new title characters are needed.
+Student names and other dynamic text should use the application's ordinary sans-serif body font.
