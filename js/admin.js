@@ -86,13 +86,69 @@
     var todayB = D.bookings.filter(function (b) { return b.date === today && b.status === 'booked'; });
     var upcoming = D.bookings.filter(function (b) { return b.date >= today && b.status === 'booked'; });
     var noDeep = upcoming.filter(function (b) { var s = sById(b.studentId); return s && !s.checks.deepOk; });
+    var openSlots = D.slots.filter(function (s) { return s.date >= today && s.status !== 'closed'; });
+    STAT_LISTS = {
+      today: { title: '오늘 상담', kind: 'bk', items: todayB },
+      upcoming: { title: '앞으로 예약', kind: 'bk', items: upcoming },
+      noDeep: { title: '심층 분석 미확인 예약', kind: 'bk', items: noDeep },
+      students: { title: '등록 학생', kind: 'st', items: st },
+      open: { title: '열린 시간(남은)', kind: 'slot', items: openSlots }
+    };
+    function card(key, n, label, red) {
+      return '<div class="stat-btn" role="button" tabindex="0" data-stat="' + key + '" title="눌러서 목록 보기"><b' + (red ? ' style="color:var(--red)"' : '') + '>' + n + '</b><span>' + label + ' ›</span></div>';
+    }
     $('stats').innerHTML =
-      '<div><b>' + todayB.length + '</b><span>오늘 상담</span></div>' +
-      '<div><b>' + upcoming.length + '</b><span>앞으로 예약</span></div>' +
-      '<div><b style="color:var(--red)">' + noDeep.length + '</b><span>심층 분석 미확인 예약</span></div>' +
-      '<div><b>' + st.length + '</b><span>등록 학생</span></div>' +
-      '<div><b>' + D.slots.filter(function (s) { return s.date >= today && s.status !== 'closed'; }).length + '</b><span>열린 시간(남은)</span></div>';
+      card('today', todayB.length, '오늘 상담') +
+      card('upcoming', upcoming.length, '앞으로 예약') +
+      card('noDeep', noDeep.length, '심층 분석 미확인 예약', true) +
+      card('students', st.length, '등록 학생') +
+      card('open', openSlots.length, '열린 시간(남은)');
+    $('stats').querySelectorAll('[data-stat]').forEach(function (el) {
+      el.onclick = function () { statModal(el.dataset.stat); };
+      el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); statModal(el.dataset.stat); } };
+    });
     renderTab();
+  }
+  var STAT_LISTS = {};
+  function slotById(id) { return D.slots.filter(function (s) { return s.id === id; })[0]; }
+  function bkTime(b) { var sl = slotById(b.slotId); return b.time || (sl && sl.time) || ''; }
+  function statModal(key) {
+    var L = STAT_LISTS[key]; if (!L) return;
+    var items = L.items.slice(), rows;
+    if (L.kind === 'bk') {
+      items.sort(function (a, b) { var x = a.date + bkTime(a), y = b.date + bkTime(b); return x < y ? -1 : x > y ? 1 : 0; });
+      rows = items.map(function (b) {
+        var s = sById(b.studentId);
+        return '<div class="slot bk"><span class="tm">' + (key === 'today' ? '' : U.dateLabel(b.date) + ' ') + esc(bkTime(b)) + '</span>' +
+          '<span class="who grow">' + (s ? '<b>' + esc(s.name) + '</b> <span class="small mut">' + esc(s.school) + ' ' + esc(s.grade) + '학년</span> ' + deepBadge(s.checks) : '<span class="mut">학생 정보 없음</span>') + '</span>' +
+          (s ? '<button class="btn sm pri" data-sc="' + s.id + '">상담 화면</button>' : '') + '</div>';
+      });
+    } else if (L.kind === 'st') {
+      items.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+      rows = items.map(function (s) {
+        return '<div class="slot"><span class="who grow"><b>' + esc(s.name) + '</b> <span class="small mut">' + esc(s.school) + ' ' + esc(s.grade) + '학년</span> ' + deepBadge(s.checks) + '</span>' +
+          '<button class="btn sm pri" data-sc="' + s.id + '">상담 화면</button></div>';
+      });
+    } else {
+      items.sort(function (a, b) { var x = a.date + a.time, y = b.date + b.time; return x < y ? -1 : x > y ? 1 : 0; });
+      var occ = {}; D.bookings.forEach(function (b) { if (b.status === 'booked' || b.status === 'done') occ[b.slotId] = b; });
+      rows = items.map(function (sl) {
+        var b = occ[sl.id], s = b && sById(b.studentId);
+        return '<div class="slot ' + (b ? 'bk' : 'open') + '"><span class="tm">' + U.dateLabel(sl.date) + ' ' + esc(sl.time) + '</span>' +
+          '<span class="who grow small">' + (s ? '<b>' + esc(s.name) + '</b> ' + esc(s.school) : '빈 시간') + '</span></div>';
+      });
+    }
+    var bg = document.createElement('div'); bg.className = 'modal-bg';
+    bg.innerHTML = '<div class="modal stat-modal"><h3>' + esc(L.title) + ' <span class="badge gray">' + items.length + '</span></h3>' +
+      '<div class="slot-list" style="margin:10px 0">' + (rows.length ? rows.join('') : '<div class="empty small mut">해당하는 항목이 없습니다.</div>') + '</div>' +
+      '<button class="btn block" data-x>닫기</button></div>';
+    document.body.appendChild(bg);
+    function close() { bg.remove(); document.removeEventListener('keydown', onKey); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    bg.onclick = function (e) { if (e.target === bg) close(); };
+    bg.querySelector('[data-x]').onclick = close;
+    bg.querySelectorAll('[data-sc]').forEach(function (btn) { btn.onclick = function () { close(); openConsult(btn.dataset.sc); }; });
   }
   function renderTab() {
     if (!D) return;
